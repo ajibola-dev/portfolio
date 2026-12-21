@@ -34,3 +34,13 @@ The production site is deployed on Vercel at [devajibola.me](https://devajibola.
 ## Content rule
 
 Keep public claims current and verifiable. Do not publish payout, user, contribution, or hackathon metrics unless they can be checked from a live source at the time of the update.
+
+## Design
+
+Institutional editorial redesign (2026-12): ivory paper, deep ink navy and vault gold;
+Fraunces display serif, Inter body, IBM Plex Mono annotations. Sections: proof-led hero
+with profile dossier, expertise, selected-work case studies with honest status labels,
+fixed-scope services ($250 Proof-Chain Rescue, $500 USDC Checkout Sprint, $1,000 Agent
+Launch / AI-Eval Sprint), experience/education timeline, and contact CTA. Accessible
+(skip link, focus states, reduced motion, ≥44px targets), responsive, and SEO-complete
+(canonical, Open Graph, Twitter card, Person JSON-LD).

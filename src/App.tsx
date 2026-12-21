@@ -1,652 +1,433 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import "./App.css";
+
+const EMAIL = "hello@devajibola.me";
+
+type Project = {
+  index: string;
+  name: string;
+  status: string;
+  statusTone: "live" | "testnet" | "prototype" | "built";
+  headline: string;
+  description: string;
+  proof: string[];
+  tags: string[];
+  links: { label: string; href: string }[];
+};
+
+const projects: Project[] = [
+  {
+    index: "01",
+    name: "AgentVault",
+    status: "Arc Testnet · Live demo",
+    statusTone: "testnet",
+    headline: "A settlement desk for AI-agent work.",
+    description:
+      "Reputation-gated AI-agent marketplace prototype. Agents register ERC-8004 onchain identities, claim tasks against reputation gates, and settle through per-task USDC escrow wallets with a raise–respond–resolve dispute flow.",
+    proof: [
+      "Integrates the canonical Arc Testnet ERC-8004 Identity and Reputation registries; Validation registry referenced only.",
+      "Escrow via Circle Developer-Controlled Wallets; wallet-signature authentication.",
+      "Honest loading, error, empty and labelled-demo states — no fabricated marketplace activity.",
+    ],
+    tags: ["ERC-8004", "Arc Testnet", "Circle USDC", "Next.js", "TypeScript", "viem", "Supabase"],
+    links: [
+      { label: "Live site", href: "https://agentvault-ecru.vercel.app" },
+      { label: "Source", href: "https://github.com/ajibola-dev/agentvault" },
+    ],
+  },
+  {
+    index: "02",
+    name: "Drip",
+    status: "Arc Testnet · Live demo",
+    statusTone: "live",
+    headline: "USDC payment links, without the ceremony.",
+    description:
+      "Payment-links prototype on Arc Testnet: create a profile, share a link, and receive USDC to a wallet through a wired approve → sendPayment contract flow.",
+    proof: [
+      "Live testnet demo with profile creation and /pay/:address routes.",
+      "Chain, contract and token addresses documented in the repository.",
+      "Limitations stated plainly: testnet only, unaudited, injected wallets.",
+    ],
+    tags: ["Arc Testnet", "USDC", "Payment links", "React", "TypeScript", "wagmi"],
+    links: [
+      { label: "Live site", href: "https://drip-wine-nine.vercel.app" },
+      { label: "Source", href: "https://github.com/ajibola-dev/drip" },
+    ],
+  },
+  {
+    index: "03",
+    name: "Intelliwork",
+    status: "GenLayer Studionet · Prototype",
+    statusTone: "prototype",
+    headline: "Can AI judge delivered work fairly?",
+    description:
+      "AI-judged work-marketplace prototype on GenLayer Studionet, exploring how Intelligent Contracts can evaluate task completion and support dispute resolution.",
+    proof: [
+      "Next.js / TypeScript frontend wired to GenLayer Studionet (chain 61999).",
+      "Repository documents exactly what is verifiable — and what is not yet.",
+      "No live-demo or payout claims beyond the code.",
+    ],
+    tags: ["GenLayer", "Intelligent Contracts", "AI evaluation", "Next.js", "TypeScript"],
+    links: [{ label: "Source", href: "https://github.com/ajibola-dev/intelliwork" }],
+  },
+  {
+    index: "04",
+    name: "Alpha Hunter",
+    status: "Python system · Built",
+    statusTone: "built",
+    headline: "Signal classification for early-stage Web3 projects.",
+    description:
+      "Python/SQLite intelligence system monitoring curated X accounts via RapidAPI and GitHub activity across ZK/L2, PerpDEX, Solana DeFi and Cosmos/DA, classifying projects GRIND NOW / WATCH CLOSELY / MONITOR / SKIP and sending Telegram briefs.",
+    proof: [
+      "Tiered classification pipeline with SQLite persistence.",
+      "X monitoring, GitHub scanning, research and action-planning modules.",
+      "Described as built — no unproven uptime or scoring claims.",
+    ],
+    tags: ["Python", "SQLite", "Telegram", "Data pipelines", "Classification"],
+    links: [{ label: "Source", href: "https://github.com/ajibola-dev/abdmalik-alpha-hunter" }],
+  },
+  {
+    index: "05",
+    name: "Vickrey Auction",
+    status: "Arcium · Prototype",
+    statusTone: "prototype",
+    headline: "Mechanism design, implemented as software.",
+    description:
+      "Sealed-bid second-price auction prototype on Arcium: bids are computed inside an MXE so the winner pays the second-highest price while bid values stay private.",
+    proof: [
+      "Protocol and frontend repositories published separately.",
+      "A mathematics-first build: auction theory before interface.",
+      "Prototype status stated; privacy claims bounded by the implementation.",
+    ],
+    tags: ["Arcium", "MPC", "Sealed bids", "Mechanism design", "Rust", "TypeScript"],
+    links: [
+      { label: "Protocol repo", href: "https://github.com/ajibola-dev/vickrey-auction" },
+      { label: "Frontend repo", href: "https://github.com/ajibola-dev/vickrey-ui" },
+    ],
+  },
+];
+
+const offers = [
+  {
+    price: "$250",
+    name: "Proof-Chain Rescue",
+    time: "48 hours",
+    copy: "For hackathon teams and early Web3/AI products whose GitHub, README, demo and claims don't yet agree. I audit the proof chain and make every public claim checkable.",
+    includes: ["Claims vs. code audit", "README + demo-script rewrite", "Deploy/link verification", "Honest status & limitations"],
+  },
+  {
+    price: "$500",
+    name: "USDC Checkout Sprint",
+    time: "3–5 days",
+    copy: "A working USDC payment-link or checkout flow for your product, modelled on Drip — scoped, testable, and documented for handover.",
+    includes: ["Payment-link / checkout flow", "Wallet connection", "Testnet-to-mainnet checklist", "Handover documentation"],
+  },
+  {
+    price: "$1,000",
+    name: "Agent Launch / AI-Eval Sprint",
+    time: "7 days",
+    copy: "One week to design, build or evaluate an AI-agent workflow: MCP tooling, agent evaluation rubrics, or a Next.js AI application slice that actually ships.",
+    includes: ["Agent / MCP workflow build", "Evaluation rubric & test cases", "Next.js AI app slice", "Launch readiness review"],
+  },
+];
+
+const experience = [
+  {
+    period: "Oct – Nov 2026",
+    role: "AI Training Contributor — Mercor (contract)",
+    copy: "Recorded and narrated professional computer workflows for AI training, explaining decisions, edge cases and multi-step reasoning. Introduction to Agents credential; assessments in code review, system design and software mastery.",
+  },
+  {
+    period: "2024 — Present",
+    role: "Independent AI / Web3 Developer",
+    copy: "Designing and building agent identity, reputation, escrow, auction and USDC payment prototypes in Python, TypeScript, React/Next.js, Node.js, SQL and Solidity.",
+  },
+  {
+    period: "Apr – Sep 2025",
+    role: "Financial Operations Intern — Biwato Ventures Nigeria Ltd",
+    copy: "Cashbook records, reconciliation, and transaction, receipt and balance verification; Excel financial summaries for operations.",
+  },
+  {
+    period: "2026",
+    role: "B.Tech Pure & Applied Mathematics — LAUTECH",
+    copy: "Final-year research: convex optimisation perspective on mean–variance portfolio modelling — mathematical analysis and computational experiments with Python/CVXPY.",
+  },
+];
+
+function Arrow() {
+  return <span aria-hidden="true">↗</span>;
+}
 
 export default function App() {
   const [copied, setCopied] = useState(false);
-  const [time, setTime] = useState("");
-  const [tick, setTick] = useState(0);
 
-  useEffect(() => {
-    const id = setInterval(() => {
-      const now = new Date();
-      setTime(now.toLocaleTimeString("en-US", {
-        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
-      }));
-      setTick(t => t + 1);
-    }, 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  const copyEmail = () => {
-    navigator.clipboard.writeText("hello@devajibola.me");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
   };
 
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+    <div className="site">
+      <a className="skip-link" href="#main">Skip to content</a>
 
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      <header className="header">
+        <div className="shell header-inner">
+          <a className="brand" href="#top" aria-label="Ajibola Malik Olaleke — home">
+            <span className="brand-mark" aria-hidden="true">AM</span>
+            <span className="brand-text">
+              Ajibola Malik Olaleke
+              <small>Mathematical reasoning · AI evaluation · Web3 systems</small>
+            </span>
+          </a>
+          <nav className="nav" aria-label="Primary">
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#experience">Experience</a>
+            <a href="https://github.com/ajibola-dev" target="_blank" rel="noreferrer">GitHub</a>
+            <a className="nav-cta" href="#contact">Start project</a>
+          </nav>
+        </div>
+      </header>
 
-        :root {
-          --black: #080808;
-          --white: #edede8;
-          --green: #7cfc5e;
-          --gray: #1c1c1c;
-          --border: #222222;
-          --mid: #505050;
-          --dim: #2a2a2a;
-        }
-
-        html { cursor: crosshair; scroll-behavior: smooth; }
-
-        body {
-          background: var(--black);
-          color: var(--white);
-          font-family: 'DM Mono', monospace;
-          min-height: 100vh;
-          overflow-x: hidden;
-        }
-
-        body::before {
-          content: '';
-          position: fixed;
-          inset: 0;
-          background: repeating-linear-gradient(
-            0deg, transparent, transparent 2px,
-            rgba(0,0,0,0.025) 2px, rgba(0,0,0,0.025) 4px
-          );
-          pointer-events: none;
-          z-index: 9999;
-        }
-
-        ::selection { background: var(--green); color: var(--black); }
-
-        .ticker {
-          background: var(--green);
-          color: var(--black);
-          font-size: 0.62rem;
-          font-weight: 500;
-          padding: 0.28rem 0;
-          white-space: nowrap;
-          overflow: hidden;
-          letter-spacing: 0.09em;
-        }
-        .ticker-track { display: inline-block; animation: scroll 35s linear infinite; }
-        @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
-
-        nav {
-          border-bottom: 1px solid var(--border);
-          padding: 1rem 0;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          gap: 1rem;
-          flex-wrap: wrap;
-        }
-        .logo {
-          font-family: 'Bebas Neue', sans-serif;
-          font-size: 1.25rem;
-          letter-spacing: 0.14em;
-          color: var(--green);
-        }
-        .nav-right {
-          display: flex;
-          align-items: center;
-          gap: 1.5rem;
-          font-size: 0.58rem;
-          letter-spacing: 0.13em;
-          color: var(--mid);
-          text-transform: uppercase;
-        }
-        .clock { color: var(--green); font-weight: 500; }
-        .nav-link {
-          color: var(--mid); text-decoration: none;
-          transition: color 0.15s; border: none; background: none;
-          cursor: crosshair; font-family: 'DM Mono', monospace;
-          font-size: 0.58rem; letter-spacing: 0.13em; text-transform: uppercase; padding: 0;
-        }
-        .nav-link:hover { color: var(--green); }
-
-        .hero {
-          display: grid;
-          grid-template-columns: 1fr auto;
-          gap: 3rem;
-          padding: 4rem 0 3rem;
-          border-bottom: 1px solid var(--border);
-          align-items: end;
-        }
-        .hero-name {
-          font-family: 'Bebas Neue', sans-serif;
-          font-size: clamp(4.5rem, 13vw, 9.5rem);
-          line-height: 0.85;
-          letter-spacing: -0.01em;
-        }
-        .hero-name .solid { color: var(--white); }
-        .hero-name .green { color: var(--green); }
-        .hero-name .outline { color: transparent; -webkit-text-stroke: 1px var(--white); }
-        .hero-name .outline-g { color: transparent; -webkit-text-stroke: 1px var(--green); }
-
-        .hero-meta {
-          margin-top: 1.75rem;
-          display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
-        }
-        .hero-role {
-          font-size: 0.72rem;
-          color: var(--white);
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-        }
-        .hero-sub {
-          font-size: 0.68rem;
-          color: var(--mid);
-          letter-spacing: 0.08em;
-          line-height: 1.9;
-        }
-        .hero-sub span { color: var(--white); }
-
-        .hero-right {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-end;
-          gap: 0.9rem;
-          padding-bottom: 0.5rem;
-        }
-        .pfp-wrap { position: relative; width: fit-content; }
-        .pfp {
-          width: 130px; height: 130px;
-          object-fit: cover;
-          image-rendering: pixelated;
-          border: 1px solid var(--border);
-          display: block;
-        }
-        .pfp-tag {
-          position: absolute; bottom: 0; left: 0; right: 0;
-          background: var(--green); color: var(--black);
-          font-size: 0.48rem; font-weight: 500;
-          letter-spacing: 0.12em; text-align: center;
-          padding: 0.18rem; text-transform: uppercase;
-        }
-        .status-pill {
-          display: flex; align-items: center; gap: 0.4rem;
-          font-size: 0.58rem; letter-spacing: 0.12em;
-          color: var(--green); text-transform: uppercase;
-          border: 1px solid rgba(124,252,94,0.2);
-          padding: 0.28rem 0.6rem;
-        }
-        .dot {
-          width: 5px; height: 5px; border-radius: 50%;
-          background: var(--green);
-          animation: blink 1.5s ease infinite;
-        }
-        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.15} }
-
-        .open-to-work {
-          font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase;
-          color: #ffd700; border: 1px solid rgba(255,215,0,0.25);
-          padding: 0.25rem 0.6rem;
-        }
-
-        .stats {
-          display: grid;
-          grid-template-columns: repeat(5, 1fr);
-          border-bottom: 1px solid var(--border);
-        }
-        .stat {
-          padding: 1.25rem 0;
-          border-right: 1px solid var(--border);
-          text-align: center;
-        }
-        .stat:last-child { border-right: none; }
-        .stat-num {
-          font-family: 'Bebas Neue', sans-serif;
-          font-size: 2.4rem; color: var(--white); line-height: 1;
-        }
-        .stat-num.g { color: var(--green); }
-        .stat-label {
-          font-size: 0.5rem; letter-spacing: 0.14em;
-          color: var(--mid); text-transform: uppercase; margin-top: 0.25rem;
-        }
-
-        .focus-grid {
-          display: grid; grid-template-columns: repeat(3, 1fr);
-          border-bottom: 1px solid var(--border);
-        }
-        .focus-item { padding: 1.5rem 1.5rem 1.5rem 0; border-right: 1px solid var(--border); }
-        .focus-item + .focus-item { padding-left: 1.5rem; }
-        .focus-item:last-child { border-right: none; }
-        .focus-kicker {
-          font-size: 0.52rem; letter-spacing: 0.14em; color: var(--green);
-          text-transform: uppercase; margin-bottom: 0.55rem;
-        }
-        .focus-title {
-          font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem;
-          letter-spacing: 0.03em; color: var(--white); line-height: 1; margin-bottom: 0.55rem;
-        }
-        .focus-copy { font-size: 0.68rem; line-height: 1.85; color: var(--mid); }
-        .focus-copy strong { color: var(--white); font-weight: 400; }
-
-        .section { border-bottom: 1px solid var(--border); }
-        .section-head {
-          display: flex; justify-content: space-between;
-          align-items: baseline; padding: 1.5rem 0 1rem;
-        }
-        .section-title {
-          font-family: 'Bebas Neue', sans-serif;
-          font-size: 2.8rem; letter-spacing: 0.05em;
-          color: var(--white); line-height: 1;
-        }
-        .section-meta {
-          font-size: 0.58rem; letter-spacing: 0.14em;
-          color: var(--mid); text-transform: uppercase;
-        }
-
-        .projects { display: flex; flex-direction: column; }
-        .project {
-          display: grid;
-          grid-template-columns: 2.5rem 1fr auto;
-          gap: 1.5rem; align-items: start;
-          padding: 1.5rem 0;
-          border-bottom: 1px solid var(--border);
-          text-decoration: none; color: inherit;
-          position: relative; cursor: crosshair;
-        }
-        .project:last-child { border-bottom: none; }
-        .project::after {
-          content: ''; position: absolute;
-          left: 0; top: 0; bottom: 0; width: 2px;
-          background: var(--green);
-          transform: scaleY(0); transform-origin: bottom;
-          transition: transform 0.3s ease;
-        }
-        .project:hover::after { transform: scaleY(1); }
-        .project-num {
-          font-family: 'Bebas Neue', sans-serif;
-          font-size: 1.8rem; color: var(--dim); line-height: 1;
-          padding-top: 0.3rem; transition: color 0.15s;
-        }
-        .project:hover .project-num { color: var(--green); }
-        .project-name {
-          font-family: 'Bebas Neue', sans-serif;
-          font-size: 2rem; letter-spacing: 0.02em;
-          line-height: 1; color: var(--white);
-          margin-bottom: 0.4rem; transition: color 0.15s;
-        }
-        .project:hover .project-name { color: var(--green); }
-        .project-desc {
-          font-size: 0.72rem; line-height: 1.85;
-          color: var(--mid); max-width: 540px; margin-bottom: 0.7rem;
-        }
-        .project-desc strong { color: var(--white); font-weight: 400; }
-        .project-tags { display: flex; gap: 0.35rem; flex-wrap: wrap; }
-        .ptag {
-          font-size: 0.52rem; letter-spacing: 0.1em; text-transform: uppercase;
-          border: 1px solid var(--border); color: var(--mid);
-          padding: 0.18rem 0.45rem;
-        }
-        .project-side {
-          display: flex; flex-direction: column;
-          align-items: flex-end; gap: 0.6rem; padding-top: 0.3rem;
-          min-width: 80px;
-        }
-        .badge {
-          font-size: 0.52rem; letter-spacing: 0.12em;
-          text-transform: uppercase; padding: 0.22rem 0.55rem; border: 1px solid;
-        }
-        .badge.live { color: var(--green); border-color: rgba(124,252,94,0.3); }
-        .badge.building { color: #ff9f43; border-color: rgba(255,159,67,0.3); }
-        .badge.shipped { color: #74b9ff; border-color: rgba(116,185,255,0.3); }
-        .project-url {
-          font-size: 0.55rem; color: var(--mid); text-decoration: none;
-          letter-spacing: 0.08em; transition: color 0.15s; text-align: right;
-        }
-        .project:hover .project-url { color: var(--green); }
-        .project-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.85rem; }
-        .project-link {
-          font-size: 0.58rem; letter-spacing: 0.11em; text-transform: uppercase;
-          color: var(--white); text-decoration: none; border-bottom: 1px solid var(--dim);
-          padding-bottom: 0.18rem; transition: color 0.15s, border-color 0.15s;
-        }
-        .project-link:hover { color: var(--green); border-color: var(--green); }
-
-        .contact-grid {
-          display: grid; grid-template-columns: 1fr 1fr;
-          gap: 3rem; padding: 3rem 0;
-        }
-        .contact-headline {
-          font-family: 'Bebas Neue', sans-serif;
-          font-size: clamp(2.8rem, 6.5vw, 5rem);
-          line-height: 0.9; color: var(--white); margin-bottom: 1.75rem;
-        }
-        .contact-headline .g { color: var(--green); }
-        .contact-headline .o { color: transparent; -webkit-text-stroke: 1px var(--white); }
-        .contact-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
-        .btn {
-          font-family: 'DM Mono', monospace;
-          font-size: 0.62rem; font-weight: 500;
-          letter-spacing: 0.12em; text-transform: uppercase;
-          padding: 0.7rem 1.1rem; cursor: crosshair;
-          transition: all 0.15s; text-decoration: none;
-          display: inline-block; border: none;
-        }
-        .btn-primary { background: var(--green); color: var(--black); }
-        .btn-primary:hover { opacity: 0.82; }
-        .btn-secondary { background: transparent; color: var(--white); border: 1px solid var(--border); }
-        .btn-secondary:hover { border-color: var(--green); color: var(--green); }
-        .btn-ghost { background: transparent; color: var(--mid); border: 1px solid var(--dim); }
-        .btn-ghost:hover { border-color: var(--white); color: var(--white); }
-
-        .contact-links { display: flex; flex-direction: column; justify-content: center; }
-        .clink {
-          display: flex; justify-content: space-between; align-items: center;
-          text-decoration: none; color: var(--mid);
-          font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
-          padding: 0.9rem 0; border-bottom: 1px solid var(--border);
-          transition: color 0.15s; cursor: crosshair;
-          background: none; border-top: none; border-left: none; border-right: none;
-          font-family: 'DM Mono', monospace; width: 100%; text-align: left;
-        }
-        .clink:last-child { border-bottom: none; }
-        .clink:hover { color: var(--green); }
-        .arr { transition: transform 0.15s; }
-        .clink:hover .arr { transform: translate(2px,-2px); }
-
-        footer {
-          padding: 1rem 0;
-          display: flex; justify-content: space-between; align-items: center;
-          font-size: 0.55rem; color: var(--mid);
-          letter-spacing: 0.12em; text-transform: uppercase;
-        }
-
-        @media (max-width: 640px) {
-          .hero { grid-template-columns: 1fr; }
-          .hero-right { flex-direction: row; align-items: center; }
-          .stats { grid-template-columns: repeat(3, 1fr); }
-          .stat:nth-child(3) { border-right: none; }
-          .stat:nth-child(4), .stat:nth-child(5) { border-top: 1px solid var(--border); }
-          .project { grid-template-columns: 2rem 1fr; }
-          .project-side { display: none; }
-          .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
-          .focus-grid { grid-template-columns: 1fr; }
-          .focus-item, .focus-item + .focus-item { padding: 1.25rem 0; border-right: none; border-bottom: 1px solid var(--border); }
-          .focus-item:last-child { border-bottom: none; }
-          .hero-name { font-size: clamp(3.5rem, 17vw, 5.5rem); }
-        }
-      `}</style>
-
-      <div className="ticker">
-        <span className="ticker-track">
-          {Array(4).fill(
-            "AJIBOLA MALIK · @DEVAJIBOLA · MATHEMATICAL REASONING · AI EVALUATION · WEB3 SYSTEMS · MERCOR CONTRIBUTOR · ERC-8004 · ARC TESTNET · CIRCLE USDC · AGENTVAULT · INTELLIWORK · VICKREY AUCTION · DRIP · ALPHA HUNTER · B.TECH MATHEMATICS · LAUTECH 2026 · OPEN TO ROLES, GIGS & HACKATHONS · "
-          ).join("")}
-        </span>
-      </div>
-
-      <div className="wrap">
-        <nav>
-          <div className="logo">DEVAJIBOLA.ME</div>
-          <div className="nav-right">
-            <span>SYS <span className="clock">{time || "--:--:--"}</span></span>
-            <a href="https://github.com/ajibola-dev" target="_blank" rel="noreferrer" className="nav-link">GitHub</a>
-            <a href="https://linkedin.com/in/devajibola" target="_blank" rel="noreferrer" className="nav-link">LinkedIn</a>
-            <a href="https://x.com/devajibola" target="_blank" rel="noreferrer" className="nav-link">X</a>
-            <a href="/Ajibola-Malik-CV.pdf" download className="nav-link">CV ↓</a>
-          </div>
-        </nav>
-
-        <div className="hero">
-          <div>
-            <div className="hero-name">
-              <span className="green">AJI</span><span className="outline">BO</span>LA<br />
-              <span className="outline-g">MA</span><span className="solid">LIK</span>
+      <main id="main">
+        {/* HERO */}
+        <section className="hero shell" id="top" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="pulse" aria-hidden="true" /> Lagos, Nigeria (WAT) · Remote · Open to roles, gigs &amp; hackathons</p>
+            <h1 id="hero-title">
+              Mathematics you can audit.
+              <span className="hero-accent"> AI systems you can trust.</span>
+            </h1>
+            <p className="lede">
+              I&apos;m <strong>Ajibola Malik Olaleke</strong> — a 2026 B.Tech Pure &amp; Applied
+              Mathematics graduate (LAUTECH), paid Mercor AI training contributor, and builder of
+              agent identity, reputation, escrow and USDC payment systems. Every claim on this
+              page links to proof.
+            </p>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href="#services">Work with me</a>
+              <a className="btn btn-secondary" href="#work">View selected work</a>
+              <a className="btn btn-ghost" href="/Ajibola-Malik-CV.pdf" download>Download CV ↓</a>
             </div>
-            <div className="hero-meta">
-              <div className="hero-role">Mathematical Reasoning · AI Evaluation · Software & Web3 Systems</div>
-              <div className="hero-sub">
-                <span>B.Tech Pure & Applied Mathematics</span> · LAUTECH, 2026 · Lagos (WAT)<br />
-                <span>Paid Mercor AI training contributor</span> · Introduction to Agents credential<br />
-                Building and evaluating systems at the intersection of <span>mathematics, AI and Web3</span>
+            <dl className="proof-strip" aria-label="Verified proof points">
+              <div><dt>Degree</dt><dd>B.Tech Mathematics, LAUTECH ’26</dd></div>
+              <div><dt>Paid AI work</dt><dd>Mercor contributor, Oct–Nov 2026</dd></div>
+              <div><dt>Credential</dt><dd>Introduction to Agents</dd></div>
+              <div><dt>Building since</dt><dd>2024 · Python / TypeScript / Solidity</dd></div>
+            </dl>
+          </div>
+
+          <aside className="dossier" aria-label="Profile summary">
+            <div className="dossier-head">
+              <span>Profile dossier</span>
+              <span className="dossier-ref">AMO—2026</span>
+            </div>
+            <div className="monogram-panel" aria-hidden="true">
+              <span className="monogram">AM</span>
+              <span className="monogram-sub">devajibola.me · @devajibola</span>
+              <span className="monogram-line" />
+              <span className="monogram-note">Proof over claims — every statement on this page is checkable.</span>
+            </div>
+            <div className="dossier-body">
+              <p className="dossier-name">Ajibola Malik Olaleke</p>
+              <p className="dossier-role">Mathematical Reasoning · AI Evaluation · Software &amp; Web3 Systems</p>
+              <ul className="dossier-list">
+                <li><span>Focus</span>Agent evaluation, MCP workflows, USDC payments</li>
+                <li><span>Stack</span>Python · TypeScript · Next.js · Solidity · SQL</li>
+                <li><span>Proof</span>Live demos, public source, corrected claims</li>
+                <li><span>Status</span><strong className="available">Available for new work</strong></li>
+              </ul>
+              <div className="dossier-links">
+                <a href="https://github.com/ajibola-dev" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
+                <a href="https://www.linkedin.com/in/devajibola/" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
+                <a href="https://x.com/devajibola" target="_blank" rel="noreferrer">X <Arrow /></a>
               </div>
             </div>
-          </div>
-          <div className="hero-right">
-            <div className="pfp-wrap">
-              <img src="/pfp.jpg" alt="Ajibola Malik Olaleke" className="pfp" />
-              <div className="pfp-tag">@devajibola</div>
-            </div>
-            <div className="open-to-work">Open to roles, gigs & hackathons</div>
-            <div className="status-pill">
-              <div className="dot" />
-              {tick % 2 === 0 ? "Actively building" : "Remote · Lagos / WAT"}
-            </div>
-          </div>
-        </div>
+          </aside>
+        </section>
 
-        <div className="stats">
-          {[
-            ["2026", "LAUTECH graduate", true],
-            ["5", "Selected works", false],
-            ["2", "ERC-8004 registries integrated", true],
-            ["AI", "Evaluation", false],
-            ["WAT", "Lagos · Remote", true],
-          ].map(([n, l, g]) => (
-            <div className="stat" key={String(l)}>
-              <div className={`stat-num${g ? " g" : ""}`}>{n}</div>
-              <div className="stat-label">{l}</div>
-            </div>
-          ))}
-        </div>
-
-        <div className="focus-grid" aria-label="Current focus">
-          <div className="focus-item">
-            <div className="focus-kicker">01 · Evaluate</div>
-            <div className="focus-title">AI EVALUATION</div>
-            <p className="focus-copy">
-              Paid Mercor contributor (Oct–Nov 2026) with the <strong>Introduction to Agents</strong> credential
-              and assessments in code review, system design and software mastery.
-            </p>
-          </div>
-          <div className="focus-item">
-            <div className="focus-kicker">02 · Build</div>
-            <div className="focus-title">WEB3 PRODUCTS</div>
-            <p className="focus-copy">
-              Agent identity, reputation, escrow, private auctions and USDC payments —
-              prototypes built to test <strong>mechanisms, not just interfaces</strong>.
-            </p>
-          </div>
-          <div className="focus-item">
-            <div className="focus-kicker">03 · Grow</div>
-            <div className="focus-title">RESEARCH & HACKATHONS</div>
-            <p className="focus-copy">
-              Convex-optimisation research, graduate-school ambitions, and a bias for
-              <strong> shipping useful systems</strong> with clear evidence.
-            </p>
-          </div>
-        </div>
-
-        <div className="section">
+        {/* EXPERTISE */}
+        <section className="section shell" aria-labelledby="expertise-title">
           <div className="section-head">
-            <div className="section-title">PROJECTS</div>
-            <div className="section-meta">05 selected works · live + source</div>
+            <p className="eyebrow">01 — Expertise</p>
+            <h2 id="expertise-title">Three disciplines, one standard: proof.</h2>
           </div>
-          <div className="projects">
-
-            <article className="project">
-              <div className="project-num">01</div>
-              <div>
-                <div className="project-name">AGENTVAULT</div>
-                <div className="project-desc">
-                  Reputation-gated AI agent marketplace prototype on Arc Testnet. Agents register ERC-8004
-                  onchain identities and claim tasks against reputation gates, with per-task USDC escrow
-                  wallets via Circle Developer-Controlled Wallets and a raise–respond–resolve dispute flow.{" "}
-                  <strong>Integrates with the canonical Arc Testnet ERC-8004 Identity and Reputation registries (Validation registry referenced).</strong>
-                </div>
-                <div className="project-tags">
-                  {["ERC-8004","Arc Testnet","Circle USDC","Escrow","Next.js","TypeScript","viem","Supabase","Wallet Auth"].map(t => (
-                    <span className="ptag" key={t}>{t}</span>
-                  ))}
-                </div>
-                <div className="project-links">
-                  <a className="project-link" href="https://agentvault-ecru.vercel.app" target="_blank" rel="noreferrer">Live site ↗</a>
-                  <a className="project-link" href="https://github.com/ajibola-dev/agentvault" target="_blank" rel="noreferrer">GitHub ↗</a>
-                </div>
-              </div>
-              <div className="project-side">
-                <span className="badge building">Testnet</span>
-                <span className="project-url">agentvault-ecru.vercel.app</span>
-              </div>
+          <div className="expertise-grid">
+            <article className="expertise-card">
+              <p className="card-kicker">Evaluate</p>
+              <h3>AI evaluation &amp; reasoning</h3>
+              <p>
+                Paid Mercor contributor with the Introduction to Agents credential and assessments
+                in code review, system design and software mastery. I design rubrics, edge cases
+                and multi-step reasoning checks that expose where agents actually fail.
+              </p>
             </article>
-
-            <article className="project">
-              <div className="project-num">02</div>
-              <div>
-                <div className="project-name">INTELLIWORK</div>
-                <div className="project-desc">
-                  AI-judged work marketplace prototype on GenLayer Studionet. Intelligent Contracts
-                  evaluate task completion and support dispute resolution, exploring how agent work can be
-                  judged without relying entirely on human arbiters.
-                </div>
-                <div className="project-tags">
-                  {["GenLayer","Intelligent Contracts","AI Evaluation","Dispute Design","TypeScript","Next.js"].map(t => (
-                    <span className="ptag" key={t}>{t}</span>
-                  ))}
-                </div>
-                <div className="project-links">
-                  <a className="project-link" href="https://github.com/ajibola-dev/intelliwork" target="_blank" rel="noreferrer">GitHub ↗</a>
-                </div>
-              </div>
-              <div className="project-side">
-                <span className="badge building">Prototype</span>
-                <span className="project-url">github.com/ajibola-dev/intelliwork</span>
-              </div>
+            <article className="expertise-card">
+              <p className="card-kicker">Build</p>
+              <h3>Web3 &amp; agent systems</h3>
+              <p>
+                ERC-8004 identity and reputation, per-task USDC escrow wallets, payment links,
+                sealed-bid auctions and AI-judged work — prototypes built to test mechanisms,
+                not just interfaces, with limitations stated in the open.
+              </p>
             </article>
-
-            <article className="project">
-              <div className="project-num">03</div>
-              <div>
-                <div className="project-name">VICKREY AUCTION</div>
-                <div className="project-desc">
-                  Trustless sealed-bid auction prototype on Arcium. Bids are computed inside an MXE so the
-                  winner pays the second-highest price while bid values stay private — mechanism design
-                  implemented as software, without a trusted auctioneer.
-                </div>
-                <div className="project-tags">
-                  {["Arcium","MPC","Sealed Bids","Mechanism Design","Rust","TypeScript"].map(t => (
-                    <span className="ptag" key={t}>{t}</span>
-                  ))}
-                </div>
-                <div className="project-links">
-                  <a className="project-link" href="https://github.com/ajibola-dev/vickrey-auction" target="_blank" rel="noreferrer">Protocol repo ↗</a>
-                  <a className="project-link" href="https://github.com/ajibola-dev/vickrey-ui" target="_blank" rel="noreferrer">Frontend repo ↗</a>
-                </div>
-              </div>
-              <div className="project-side">
-                <span className="badge building">Prototype</span>
-                <span className="project-url">github.com/ajibola-dev/vickrey-auction</span>
-              </div>
+            <article className="expertise-card">
+              <p className="card-kicker">Model</p>
+              <h3>Mathematical modelling</h3>
+              <p>
+                Convex optimisation for mean–variance portfolio modelling with Python/CVXPY,
+                incorporating return, risk, liabilities, tax and inflation constraints —
+                research that treats assumptions as things to defend, not decorate.
+              </p>
             </article>
-
-            <article className="project">
-              <div className="project-num">04</div>
-              <div>
-                <div className="project-name">DRIP</div>
-                <div className="project-desc">
-                  USDC payment-links protocol on Arc Testnet. Create a payment link, share it anywhere,
-                  and receive stablecoins to a wallet.{" "}
-                  <strong>Arc Testnet payment contract wired into an approve → sendPayment flow.</strong>
-                </div>
-                <div className="project-tags">
-                  {["Arc Testnet","USDC","Payment Links","React","Vite","TypeScript","wagmi"].map(t => (
-                    <span className="ptag" key={t}>{t}</span>
-                  ))}
-                </div>
-                <div className="project-links">
-                  <a className="project-link" href="https://drip-wine-nine.vercel.app" target="_blank" rel="noreferrer">Live site ↗</a>
-                  <a className="project-link" href="https://github.com/ajibola-dev/drip" target="_blank" rel="noreferrer">GitHub ↗</a>
-                </div>
-              </div>
-              <div className="project-side">
-                <span className="badge live">Live testnet</span>
-                <span className="project-url">drip-wine-nine.vercel.app</span>
-              </div>
-            </article>
-
-            <article className="project">
-              <div className="project-num">05</div>
-              <div>
-                <div className="project-name">ALPHA HUNTER</div>
-                <div className="project-desc">
-                  Python Web3 intelligence bot that monitors curated X accounts (via RapidAPI) and GitHub
-                  testnet activity across ZK/L2, PerpDEX, Solana DeFi and Cosmos/DA, classifies early-stage
-                  projects against historical airdrop patterns (GRIND NOW / WATCH CLOSELY / MONITOR),
-                  stores results in SQLite, and sends Telegram farming briefs.
-                </div>
-                <div className="project-tags">
-                  {["Python","SQLite","Telegram Bot","Web3 Intelligence","Data Pipelines"].map(t => (
-                    <span className="ptag" key={t}>{t}</span>
-                  ))}
-                </div>
-                <div className="project-links">
-                  <a className="project-link" href="https://github.com/ajibola-dev/abdmalik-alpha-hunter" target="_blank" rel="noreferrer">GitHub ↗</a>
-                </div>
-              </div>
-              <div className="project-side">
-                <span className="badge shipped">Built</span>
-                <span className="project-url">github.com/ajibola-dev/abdmalik-alpha-hunter</span>
-              </div>
-            </article>
-
           </div>
-        </div>
+        </section>
 
-        <div className="section">
-          <div className="contact-grid">
-            <div>
-              <div className="contact-headline">
-                LET'S<br /><span className="g">BUILD</span><br /><span className="o">TOGETHER.</span>
-              </div>
-              <div className="contact-actions">
-                <a href="https://x.com/devajibola" target="_blank" rel="noreferrer" className="btn btn-primary">
-                  Follow @devajibola
+        {/* WORK */}
+        <section className="section section-dark" id="work" aria-labelledby="work-title">
+          <div className="shell">
+            <div className="section-head section-head-light">
+              <p className="eyebrow eyebrow-light">02 — Selected work</p>
+              <h2 id="work-title">Case studies with honest status labels.</h2>
+              <p className="section-sub">
+                Testnet means testnet. Prototype means prototype. If a claim can&apos;t be checked
+                from the live site or source, it isn&apos;t on this page.
+              </p>
+            </div>
+            <div className="projects">
+              {projects.map((p) => (
+                <article className="project" key={p.name}>
+                  <div className="project-index" aria-hidden="true">{p.index}</div>
+                  <div className="project-main">
+                    <div className="project-top">
+                      <h3>{p.name}</h3>
+                      <span className={`status status-${p.statusTone}`}>{p.status}</span>
+                    </div>
+                    <p className="project-headline">{p.headline}</p>
+                    <p className="project-desc">{p.description}</p>
+                    <ul className="proof-list">
+                      {p.proof.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                    <ul className="tags" aria-label={`${p.name} technologies`}>
+                      {p.tags.map((t) => <li key={t}>{t}</li>)}
+                    </ul>
+                  </div>
+                  <div className="project-links">
+                    {p.links.map((l) => (
+                      <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                        {l.label} <Arrow />
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section className="section shell" id="services" aria-labelledby="services-title">
+          <div className="section-head">
+            <p className="eyebrow">03 — Services</p>
+            <h2 id="services-title">Fixed-scope sprints. No vague retainers.</h2>
+            <p className="section-sub">
+              Clear price, clear deliverables, deposit-secured start. If your problem doesn&apos;t
+              fit a sprint, email me — I&apos;ll tell you honestly whether I&apos;m the right person.
+            </p>
+          </div>
+          <div className="offers">
+            {offers.map((o) => (
+              <article className="offer" key={o.name}>
+                <div className="offer-top">
+                  <p className="offer-price">{o.price}</p>
+                  <p className="offer-time">{o.time}</p>
+                </div>
+                <h3>{o.name}</h3>
+                <p>{o.copy}</p>
+                <ul>
+                  {o.includes.map((i) => <li key={i}>{i}</li>)}
+                </ul>
+                <a
+                  className="btn btn-secondary offer-cta"
+                  href={`mailto:${EMAIL}?subject=${encodeURIComponent(`${o.name} (${o.price}) — project enquiry`)}`}
+                >
+                  Enquire about this sprint
                 </a>
-                <button onClick={copyEmail} className="btn btn-secondary">
+              </article>
+            ))}
+          </div>
+          <p className="services-note">
+            Also available for internships, graduate roles, AI-evaluation contracts and hackathon
+            teams. Rates and availability confirmed by email before any commitment.
+          </p>
+        </section>
+
+        {/* EXPERIENCE */}
+        <section className="section shell" id="experience" aria-labelledby="experience-title">
+          <div className="section-head">
+            <p className="eyebrow">04 — Experience &amp; education</p>
+            <h2 id="experience-title">A record you can verify.</h2>
+          </div>
+          <ol className="timeline">
+            {experience.map((e) => (
+              <li key={e.role}>
+                <p className="timeline-period">{e.period}</p>
+                <div>
+                  <h3>{e.role}</h3>
+                  <p>{e.copy}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="principles" aria-label="Working principles">
+            <h3>How I work</h3>
+            <ul>
+              <li><strong>Claims match code.</strong> Public statements are audited against repositories and live deployments.</li>
+              <li><strong>Status is labelled.</strong> Testnet, prototype and built are different words — used deliberately.</li>
+              <li><strong>Limitations in the open.</strong> What a system cannot do yet is part of the deliverable.</li>
+            </ul>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section className="contact" id="contact" aria-labelledby="contact-title">
+          <div className="shell contact-inner">
+            <div>
+              <p className="eyebrow eyebrow-light">05 — Contact</p>
+              <h2 id="contact-title">Let&apos;s build something that survives scrutiny.</h2>
+              <p>
+                Tell me what you&apos;re building, what proof you need, and your deadline.
+                I reply from Lagos (WAT) and work remotely.
+              </p>
+              <div className="hero-actions">
+                <a className="btn btn-gold" href={`mailto:${EMAIL}`}>Email {EMAIL}</a>
+                <button className="btn btn-outline-light" type="button" onClick={copyEmail} aria-live="polite">
                   {copied ? "Copied ✓" : "Copy email"}
                 </button>
-                <a href="/Ajibola-Malik-CV.pdf" download className="btn btn-ghost">
-                  Download CV ↓
-                </a>
+                <a className="btn btn-outline-light" href="/Ajibola-Malik-CV.pdf" download>Download CV ↓</a>
               </div>
             </div>
-            <div className="contact-links">
-              <a href="https://x.com/devajibola" target="_blank" rel="noreferrer" className="clink">
-                X / Twitter <span className="arr">↗</span>
-              </a>
-              <a href="https://github.com/ajibola-dev" target="_blank" rel="noreferrer" className="clink">
-                GitHub <span className="arr">↗</span>
-              </a>
-              <a href="https://linkedin.com/in/devajibola" target="_blank" rel="noreferrer" className="clink">
-                LinkedIn <span className="arr">↗</span>
-              </a>
-              <a href="mailto:hello@devajibola.me" className="clink">
-                hello@devajibola.me <span className="arr">↗</span>
-              </a>
-              <button onClick={copyEmail} className="clink">
-                Copy email {copied ? <span style={{color:"var(--green)"}}>✓</span> : <span className="arr">↗</span>}
-              </button>
-            </div>
+            <nav className="contact-links" aria-label="Contact links">
+              <a href="https://github.com/ajibola-dev" target="_blank" rel="noreferrer"><span>GitHub</span><span>github.com/ajibola-dev <Arrow /></span></a>
+              <a href="https://www.linkedin.com/in/devajibola/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span>linkedin.com/in/devajibola <Arrow /></span></a>
+              <a href="https://x.com/devajibola" target="_blank" rel="noreferrer"><span>X / Twitter</span><span>@devajibola <Arrow /></span></a>
+              <a href={`mailto:${EMAIL}`}><span>Email</span><span>{EMAIL} <Arrow /></span></a>
+            </nav>
           </div>
-        </div>
+        </section>
+      </main>
 
-        <footer>
-          <span>© 2026 · Ajibola Malik · devajibola.me</span>
-          <span>Mathematics · AI Evaluation · Web3 · Open to roles, gigs & hackathons</span>
-        </footer>
-      </div>
-    </>
+      <footer className="footer">
+        <div className="shell footer-inner">
+          <p>© 2026 Ajibola Malik Olaleke · devajibola.me</p>
+          <p>Mathematics · AI Evaluation · Web3 Systems · Lagos / WAT</p>
+        </div>
+      </footer>
+    </div>
   );
 }
