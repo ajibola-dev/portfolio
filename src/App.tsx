@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 
 const EMAIL = "hello@devajibola.me";
@@ -158,8 +158,26 @@ function Arrow() {
   return <span aria-hidden="true">↗</span>;
 }
 
+const tickerItems = ["MATHEMATICAL REASONING","AI EVALUATION","AGENTVAULT","ERC-8004","USDC PAYMENTS","ARC TESTNET","MERCOR CONTRIBUTOR","B.TECH MATHEMATICS · LAUTECH ’26","OPEN TO ROLES / GIGS / HACKATHONS","PROOF > CLAIMS"];
+
+function Ticker({ reverse = false }: { reverse?: boolean }) {
+  const row = [...tickerItems, ...tickerItems];
+  return (
+    <div className={`ticker ${reverse ? "ticker-reverse" : ""}`} aria-hidden="true">
+      <div className="ticker-track">
+        {row.map((item, i) => <span key={i}>{item}<b>✦</b></span>)}
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [copied, setCopied] = useState(false);
+  const [lagosTime, setLagosTime] = useState("--:--:--");
+  useEffect(() => {
+    const tick = () => setLagosTime(new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Lagos",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date()));
+    tick(); const id = window.setInterval(tick,1000); return () => window.clearInterval(id);
+  }, []);
 
   const copyEmail = async () => {
     try {
@@ -178,10 +196,10 @@ export default function App() {
       <header className="header">
         <div className="shell header-inner">
           <a className="brand" href="#top" aria-label="Ajibola Malik Olaleke — home">
-            <span className="brand-mark" aria-hidden="true">AM</span>
+            <img className="brand-mark" src="/pfp.jpg" alt="" width="44" height="44" />
             <span className="brand-text">
               Ajibola Malik Olaleke
-              <small>Mathematical reasoning · AI evaluation · Web3 systems</small>
+              <small>LAGOS <span className="clock">{lagosTime} WAT</span> · SYS.ONLINE</small>
             </span>
           </a>
           <nav className="nav" aria-label="Primary">
@@ -189,29 +207,33 @@ export default function App() {
             <a href="#services">Services</a>
             <a href="#experience">Experience</a>
             <a href="https://github.com/ajibola-dev" target="_blank" rel="noreferrer">GitHub</a>
-            <a className="nav-cta" href="#contact">Start project</a>
+            <a className="nav-cta" href="#contact">Hire / build →</a>
           </nav>
         </div>
       </header>
+      <Ticker />
 
       <main id="main">
         {/* HERO */}
         <section className="hero shell" id="top" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow"><span className="pulse" aria-hidden="true" /> Lagos, Nigeria (WAT) · Remote · Open to roles, gigs &amp; hackathons</p>
+            <p className="eyebrow"><span className="pulse" aria-hidden="true" /> LAGOS, NIGERIA · {lagosTime} WAT · OPEN TO ROLES, GIGS &amp; HACKATHONS</p>
+            <p className="hero-kicker">AJIBOLA MALIK OLALEKE <span>@DEVAJIBOLA</span></p>
             <h1 id="hero-title">
-              Mathematics you can audit.
-              <span className="hero-accent"> AI systems you can trust.</span>
+              <span className="outline">MATHS.</span>
+              <span className="acid">AGENTS.</span>
+              <span className="gold-word">PROOF.</span>
             </h1>
+            <p className="hero-manifesto">Mathematics you can audit. AI systems you can trust. <em>No vibes without receipts.</em></p>
             <p className="lede">
-              I&apos;m <strong>Ajibola Malik Olaleke</strong> — a 2026 B.Tech Pure &amp; Applied
-              Mathematics graduate (LAUTECH), paid Mercor AI training contributor, and builder of
-              agent identity, reputation, escrow and USDC payment systems. Every claim on this
-              page links to proof.
+              I&apos;m <strong>Olaleke</strong> — 2026 B.Tech Pure &amp; Applied Mathematics graduate
+              (LAUTECH), paid Mercor AI training contributor, and builder of agent identity,
+              reputation, escrow and USDC payment systems. Hacker energy, mathematician discipline:
+              every claim here links to proof.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href="#services">Work with me</a>
-              <a className="btn btn-secondary" href="#work">View selected work</a>
+              <a className="btn btn-primary" href="#services">Start a sprint →</a>
+              <a className="btn btn-secondary" href="#work">Inspect the work ↓</a>
               <a className="btn btn-ghost" href="/Ajibola-Malik-CV.pdf" download>Download CV ↓</a>
             </div>
             <dl className="proof-strip" aria-label="Verified proof points">
@@ -222,40 +244,40 @@ export default function App() {
             </dl>
           </div>
 
-          <aside className="dossier" aria-label="Profile summary">
-            <div className="dossier-head">
-              <span>Profile dossier</span>
-              <span className="dossier-ref">AMO—2026</span>
+          <aside className="operator-card" aria-label="Operator profile and proof receipt">
+            <div className="operator-top"><span>OPERATOR_001</span><span className="live-dot">● ONLINE</span></div>
+            <div className="avatar-stage">
+              <span className="math-float mf1" aria-hidden="true">∑</span>
+              <span className="math-float mf2" aria-hidden="true">λ</span>
+              <span className="math-float mf3" aria-hidden="true">∫</span>
+              <img className="avatar" src="/pfp.jpg" alt="Pixel-art avatar of Ajibola Malik Olaleke" width="400" height="400" />
+              <span className="avatar-stamp">PROOF &gt; CLAIMS</span>
+              <span className="avatar-tag">@devajibola</span>
             </div>
-            <div className="monogram-panel" aria-hidden="true">
-              <span className="monogram">AM</span>
-              <span className="monogram-sub">devajibola.me · @devajibola</span>
-              <span className="monogram-line" />
-              <span className="monogram-note">Proof over claims — every statement on this page is checkable.</span>
+            <div className="terminal" aria-label="Proof receipt">
+              <div className="terminal-bar"><span /><span /><span /><b>proof-receipt.sh</b></div>
+              <pre>{`$ whoami
+> mathematician + AI evaluator + Web3 builder
+$ verify --claims
+> degree ✓  mercor ✓  demos ✓  source ✓
+$ status
+> available_for = ["roles","gigs","hackathons"]`}</pre>
             </div>
-            <div className="dossier-body">
-              <p className="dossier-name">Ajibola Malik Olaleke</p>
-              <p className="dossier-role">Mathematical Reasoning · AI Evaluation · Software &amp; Web3 Systems</p>
-              <ul className="dossier-list">
-                <li><span>Focus</span>Agent evaluation, MCP workflows, USDC payments</li>
-                <li><span>Stack</span>Python · TypeScript · Next.js · Solidity · SQL</li>
-                <li><span>Proof</span>Live demos, public source, corrected claims</li>
-                <li><span>Status</span><strong className="available">Available for new work</strong></li>
-              </ul>
-              <div className="dossier-links">
-                <a href="https://github.com/ajibola-dev" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
-                <a href="https://www.linkedin.com/in/devajibola/" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
-                <a href="https://x.com/devajibola" target="_blank" rel="noreferrer">X <Arrow /></a>
-              </div>
+            <div className="operator-links">
+              <a href="https://github.com/ajibola-dev" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
+              <a href="https://www.linkedin.com/in/devajibola/" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
+              <a href="https://x.com/devajibola" target="_blank" rel="noreferrer">X <Arrow /></a>
             </div>
           </aside>
         </section>
 
+        <Ticker reverse />
+
         {/* EXPERTISE */}
         <section className="section shell" aria-labelledby="expertise-title">
           <div className="section-head">
-            <p className="eyebrow">01 — Expertise</p>
-            <h2 id="expertise-title">Three disciplines, one standard: proof.</h2>
+            <p className="eyebrow">[01] // OPERATING SYSTEM</p>
+            <h2 id="expertise-title">EVALUATE. BUILD. MODEL. <span>REPEAT.</span></h2>
           </div>
           <div className="expertise-grid">
             <article className="expertise-card">
@@ -292,8 +314,8 @@ export default function App() {
         <section className="section section-dark" id="work" aria-labelledby="work-title">
           <div className="shell">
             <div className="section-head section-head-light">
-              <p className="eyebrow eyebrow-light">02 — Selected work</p>
-              <h2 id="work-title">Case studies with honest status labels.</h2>
+              <p className="eyebrow eyebrow-light">[02] // DEPLOYED / BUILT / TESTED</p>
+              <h2 id="work-title">SELECTED WORK. <span>NO INFLATED CLAIMS.</span></h2>
               <p className="section-sub">
                 Testnet means testnet. Prototype means prototype. If a claim can&apos;t be checked
                 from the live site or source, it isn&apos;t on this page.
@@ -302,7 +324,7 @@ export default function App() {
             <div className="projects">
               {projects.map((p) => (
                 <article className="project" key={p.name}>
-                  <div className="project-index" aria-hidden="true">{p.index}</div>
+                  <div className="project-index" aria-hidden="true">{p.index}<span>▚</span></div>
                   <div className="project-main">
                     <div className="project-top">
                       <h3>{p.name}</h3>
@@ -333,8 +355,8 @@ export default function App() {
         {/* SERVICES */}
         <section className="section shell" id="services" aria-labelledby="services-title">
           <div className="section-head">
-            <p className="eyebrow">03 — Services</p>
-            <h2 id="services-title">Fixed-scope sprints. No vague retainers.</h2>
+            <p className="eyebrow">[03] // FIXED-SCOPE OFFERS</p>
+            <h2 id="services-title">PICK A SPRINT. <span>SHIP THE THING.</span></h2>
             <p className="section-sub">
               Clear price, clear deliverables, deposit-secured start. If your problem doesn&apos;t
               fit a sprint, email me — I&apos;ll tell you honestly whether I&apos;m the right person.
@@ -345,7 +367,7 @@ export default function App() {
               <article className="offer" key={o.name}>
                 <div className="offer-top">
                   <p className="offer-price">{o.price}</p>
-                  <p className="offer-time">{o.time}</p>
+                  <p className="offer-time">{o.time}</p><span className="offer-stamp">FIXED SCOPE</span>
                 </div>
                 <h3>{o.name}</h3>
                 <p>{o.copy}</p>
@@ -370,8 +392,8 @@ export default function App() {
         {/* EXPERIENCE */}
         <section className="section shell" id="experience" aria-labelledby="experience-title">
           <div className="section-head">
-            <p className="eyebrow">04 — Experience &amp; education</p>
-            <h2 id="experience-title">A record you can verify.</h2>
+            <p className="eyebrow">[04] // EXPERIENCE.LOG</p>
+            <h2 id="experience-title">THE RECEIPTS / LOG</h2>
           </div>
           <ol className="timeline">
             {experience.map((e) => (
@@ -385,7 +407,7 @@ export default function App() {
             ))}
           </ol>
           <div className="principles" aria-label="Working principles">
-            <h3>How I work</h3>
+            <h3>$ ./how-i-work --strict</h3>
             <ul>
               <li><strong>Claims match code.</strong> Public statements are audited against repositories and live deployments.</li>
               <li><strong>Status is labelled.</strong> Testnet, prototype and built are different words — used deliberately.</li>
@@ -398,8 +420,8 @@ export default function App() {
         <section className="contact" id="contact" aria-labelledby="contact-title">
           <div className="shell contact-inner">
             <div>
-              <p className="eyebrow eyebrow-light">05 — Contact</p>
-              <h2 id="contact-title">Let&apos;s build something that survives scrutiny.</h2>
+              <p className="eyebrow eyebrow-light">[05] // OPEN CHANNEL</p>
+              <h2 id="contact-title">GOT A HARD PROBLEM? <span>LET&apos;S RUN IT.</span></h2>
               <p>
                 Tell me what you&apos;re building, what proof you need, and your deadline.
                 I reply from Lagos (WAT) and work remotely.
@@ -425,7 +447,7 @@ export default function App() {
       <footer className="footer">
         <div className="shell footer-inner">
           <p>© 2026 Ajibola Malik Olaleke · devajibola.me</p>
-          <p>Mathematics · AI Evaluation · Web3 Systems · Lagos / WAT</p>
+          <p>∑ MATHS · λ AGENTS · ⛓ WEB3 · LAGOS {lagosTime} WAT</p>
         </div>
       </footer>
     </div>

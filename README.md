@@ -37,10 +37,11 @@ Keep public claims current and verifiable. Do not publish payout, user, contribu
 
 ## Design
 
-Institutional editorial redesign (2026-12): ivory paper, deep ink navy and vault gold;
-Fraunces display serif, Inter body, IBM Plex Mono annotations. Sections: proof-led hero
-with profile dossier, expertise, selected-work case studies with honest status labels,
-fixed-scope services ($250 Proof-Chain Rescue, $500 USDC Checkout Sprint, $1,000 Agent
-Launch / AI-Eval Sprint), experience/education timeline, and contact CTA. Accessible
-(skip link, focus states, reduced motion, ≥44px targets), responsive, and SEO-complete
-(canonical, Open Graph, Twitter card, Person JSON-LD).
+Professional hacker-mathematician operator redesign (2026-12): black ink, acid green and
+gold; Bebas Neue display, Space Grotesk body, DM Mono annotations. Ticker, live Lagos
+clock, pixel-avatar identity motif, terminal proof receipt, math notation, stamps and
+asymmetric editorial cards — with honest project status labels, fixed-scope services
+($250 Proof-Chain Rescue, $500 USDC Checkout Sprint, $1,000 Agent Launch / AI-Eval
+Sprint), experience/education log, and contact CTA. Accessible (skip link, focus states,
+reduced motion, large targets), responsive, and SEO-complete (canonical, Open Graph,
+Twitter card, Person JSON-LD).
