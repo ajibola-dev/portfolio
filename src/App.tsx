@@ -507,7 +507,7 @@ export default function App() {
               <div>
                 <div className="project-name">INTELLIWORK</div>
                 <div className="project-desc">
-                  AI-judged work marketplace prototype on GenLayer Bradbury testnet. Intelligent Contracts
+                  AI-judged work marketplace prototype on GenLayer Studionet. Intelligent Contracts
                   evaluate task completion and support dispute resolution, exploring how agent work can be
                   judged without relying entirely on human arbiters.
                 </div>
@@ -558,10 +558,10 @@ export default function App() {
                 <div className="project-desc">
                   USDC payment-links protocol on Arc Testnet. Create a payment link, share it anywhere,
                   and receive stablecoins to a wallet.{" "}
-                  <strong>USDCPayment contract deployed; USDC bridged from Ethereum Sepolia to Arc via Circle CCTP v2.</strong>
+                  <strong>Arc Testnet payment contract wired into an approve → sendPayment flow.</strong>
                 </div>
                 <div className="project-tags">
-                  {["Arc Testnet","USDC","CCTP v2","Solidity","React","Vite","wagmi"].map(t => (
+                  {["Arc Testnet","USDC","Payment Links","React","Vite","TypeScript","wagmi"].map(t => (
                     <span className="ptag" key={t}>{t}</span>
                   ))}
                 </div>
