@@ -1,73 +1,36 @@
-# React + TypeScript + Vite
+# devajibola.me
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio for **Ajibola Malik Olaleke** — mathematical reasoning, AI evaluation, and software/Web3 systems.
 
-Currently, two official plugins are available:
+Ajibola is a 2026 B.Tech Pure and Applied Mathematics graduate of LAUTECH, based in Lagos, Nigeria (WAT). He completed a paid Mercor AI training contract in Oct–Nov 2026 and builds agent identity, reputation, escrow, private auction, and USDC payment prototypes.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Selected work
 
-## React Compiler
+- [AgentVault](https://agentvault-ecru.vercel.app) · [source](https://github.com/ajibola-dev/agentvault)
+- [Intelliwork](https://github.com/ajibola-dev/intelliwork)
+- [Vickrey Auction](https://github.com/ajibola-dev/vickrey-auction) · [frontend](https://github.com/ajibola-dev/vickrey-ui)
+- [Drip](https://drip-wine-nine.vercel.app) · [source](https://github.com/ajibola-dev/drip)
+- [Alpha Hunter](https://github.com/ajibola-dev/abdmalik-alpha-hunter)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local development
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Checks
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run lint
+npm run build
+npm run preview
 ```
+
+## Deployment
+
+The production site is deployed on Vercel at [devajibola.me](https://devajibola.me). Changes should be reviewed in a preview deployment before production is updated.
+
+## Content rule
+
+Keep public claims current and verifiable. Do not publish payout, user, contribution, or hackathon metrics unless they can be checked from a live source at the time of the update.
