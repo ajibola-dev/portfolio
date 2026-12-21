@@ -213,6 +213,24 @@ export default function App() {
           color: var(--mid); text-transform: uppercase; margin-top: 0.25rem;
         }
 
+        .focus-grid {
+          display: grid; grid-template-columns: repeat(3, 1fr);
+          border-bottom: 1px solid var(--border);
+        }
+        .focus-item { padding: 1.5rem 1.5rem 1.5rem 0; border-right: 1px solid var(--border); }
+        .focus-item + .focus-item { padding-left: 1.5rem; }
+        .focus-item:last-child { border-right: none; }
+        .focus-kicker {
+          font-size: 0.52rem; letter-spacing: 0.14em; color: var(--green);
+          text-transform: uppercase; margin-bottom: 0.55rem;
+        }
+        .focus-title {
+          font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem;
+          letter-spacing: 0.03em; color: var(--white); line-height: 1; margin-bottom: 0.55rem;
+        }
+        .focus-copy { font-size: 0.68rem; line-height: 1.85; color: var(--mid); }
+        .focus-copy strong { color: var(--white); font-weight: 400; }
+
         .section { border-bottom: 1px solid var(--border); }
         .section-head {
           display: flex; justify-content: space-between;
@@ -288,6 +306,13 @@ export default function App() {
           letter-spacing: 0.08em; transition: color 0.15s; text-align: right;
         }
         .project:hover .project-url { color: var(--green); }
+        .project-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.85rem; }
+        .project-link {
+          font-size: 0.58rem; letter-spacing: 0.11em; text-transform: uppercase;
+          color: var(--white); text-decoration: none; border-bottom: 1px solid var(--dim);
+          padding-bottom: 0.18rem; transition: color 0.15s, border-color 0.15s;
+        }
+        .project-link:hover { color: var(--green); border-color: var(--green); }
 
         .contact-grid {
           display: grid; grid-template-columns: 1fr 1fr;
@@ -347,6 +372,9 @@ export default function App() {
           .project { grid-template-columns: 2rem 1fr; }
           .project-side { display: none; }
           .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+          .focus-grid { grid-template-columns: 1fr; }
+          .focus-item, .focus-item + .focus-item { padding: 1.25rem 0; border-right: none; border-bottom: 1px solid var(--border); }
+          .focus-item:last-child { border-bottom: none; }
           .hero-name { font-size: clamp(3.5rem, 17vw, 5.5rem); }
         }
       `}</style>
@@ -354,7 +382,7 @@ export default function App() {
       <div className="ticker">
         <span className="ticker-track">
           {Array(4).fill(
-            "AJIBOLA MALIK · @DEVAJIBOLA · WEB3 & AI DEVELOPER · ERC-8004 · ARC TESTNET · CIRCLE USDC · AGENTVAULT · AGENTVAULT SOLANA · INTELLIWORK · GENLAYER · DRIP · ALPHA HUNTER · PURE MATHEMATICS · LAUTECH · COLOSSEUM HACKATHON · OPEN TO INTERNSHIPS · "
+            "AJIBOLA MALIK · @DEVAJIBOLA · MATHEMATICAL REASONING · AI EVALUATION · WEB3 SYSTEMS · MERCOR CONTRIBUTOR · ERC-8004 · ARC TESTNET · CIRCLE USDC · AGENTVAULT · INTELLIWORK · VICKREY AUCTION · DRIP · ALPHA HUNTER · B.TECH MATHEMATICS · LAUTECH 2026 · OPEN TO ROLES, GIGS & HACKATHONS · "
           ).join("")}
         </span>
       </div>
@@ -364,9 +392,9 @@ export default function App() {
           <div className="logo">DEVAJIBOLA.ME</div>
           <div className="nav-right">
             <span>SYS <span className="clock">{time || "--:--:--"}</span></span>
-            <a href="https://github.com/ajibola-dev" target="_blank" className="nav-link">GitHub</a>
-            <a href="https://linkedin.com/in/devajibola" target="_blank" className="nav-link">LinkedIn</a>
-            <a href="https://x.com/devajibola" target="_blank" className="nav-link">X</a>
+            <a href="https://github.com/ajibola-dev" target="_blank" rel="noreferrer" className="nav-link">GitHub</a>
+            <a href="https://linkedin.com/in/devajibola" target="_blank" rel="noreferrer" className="nav-link">LinkedIn</a>
+            <a href="https://x.com/devajibola" target="_blank" rel="noreferrer" className="nav-link">X</a>
             <a href="/Ajibola-Malik-CV.pdf" download className="nav-link">CV ↓</a>
           </div>
         </nav>
@@ -378,34 +406,34 @@ export default function App() {
               <span className="outline-g">MA</span><span className="solid">LIK</span>
             </div>
             <div className="hero-meta">
-              <div className="hero-role">Web3 & AI Developer · Smart Contracts · Onchain Infrastructure</div>
+              <div className="hero-role">Mathematical Reasoning · AI Evaluation · Software & Web3 Systems</div>
               <div className="hero-sub">
-                <span>Final year</span> · Pure & Applied Mathematics · LAUTECH · Lagos<br />
-                <span>236 GitHub contributions</span> · 6 active repos · 4 live products<br />
-                Building at the intersection of <span>AI and Web3</span>
+                <span>B.Tech Pure & Applied Mathematics</span> · LAUTECH, 2026 · Lagos (WAT)<br />
+                <span>Paid Mercor AI training contributor</span> · Introduction to Agents credential<br />
+                Building and evaluating systems at the intersection of <span>mathematics, AI and Web3</span>
               </div>
             </div>
           </div>
           <div className="hero-right">
             <div className="pfp-wrap">
-              <img src="/pfp.jpg" alt="Ajibola" className="pfp" />
+              <img src="/pfp.jpg" alt="Ajibola Malik Olaleke" className="pfp" />
               <div className="pfp-tag">@devajibola</div>
             </div>
-            <div className="open-to-work">Open to internships</div>
+            <div className="open-to-work">Open to roles, gigs & hackathons</div>
             <div className="status-pill">
               <div className="dot" />
-              {tick % 2 === 0 ? "Actively building" : "Colosseum · May 11"}
+              {tick % 2 === 0 ? "Actively building" : "Remote · Lagos / WAT"}
             </div>
           </div>
         </div>
 
         <div className="stats">
           {[
-            ["4", "Live products", true],
-            ["236", "GitHub contribs", false],
-            ["6", "USDC paid out", true],
-            ["3", "Hackathons", false],
-            ["∞", "Portable rep", true],
+            ["2026", "LAUTECH graduate", true],
+            ["5", "Selected works", false],
+            ["3", "ERC-8004 registries", true],
+            ["AI", "Evaluation", false],
+            ["WAT", "Lagos · Remote", true],
           ].map(([n, l, g]) => (
             <div className="stat" key={String(l)}>
               <div className={`stat-num${g ? " g" : ""}`}>{n}</div>
@@ -414,99 +442,163 @@ export default function App() {
           ))}
         </div>
 
+        <div className="focus-grid" aria-label="Current focus">
+          <div className="focus-item">
+            <div className="focus-kicker">01 · Evaluate</div>
+            <div className="focus-title">AI EVALUATION</div>
+            <p className="focus-copy">
+              Paid Mercor contributor (Oct–Nov 2026) with the <strong>Introduction to Agents</strong> credential
+              and assessments in code review, system design and software mastery.
+            </p>
+          </div>
+          <div className="focus-item">
+            <div className="focus-kicker">02 · Build</div>
+            <div className="focus-title">WEB3 PRODUCTS</div>
+            <p className="focus-copy">
+              Agent identity, reputation, escrow, private auctions and USDC payments —
+              prototypes built to test <strong>mechanisms, not just interfaces</strong>.
+            </p>
+          </div>
+          <div className="focus-item">
+            <div className="focus-kicker">03 · Grow</div>
+            <div className="focus-title">RESEARCH & HACKATHONS</div>
+            <p className="focus-copy">
+              Convex-optimisation research, graduate-school ambitions, and a bias for
+              <strong> shipping useful systems</strong> with clear evidence.
+            </p>
+          </div>
+        </div>
+
         <div className="section">
           <div className="section-head">
             <div className="section-title">PROJECTS</div>
-            <div className="section-meta">04 works · github.com/ajibola-dev</div>
+            <div className="section-meta">05 selected works · live + source</div>
           </div>
           <div className="projects">
 
-            <a href="https://agentvault-ecru.vercel.app" target="_blank" className="project">
+            <article className="project">
               <div className="project-num">01</div>
               <div>
                 <div className="project-name">AGENTVAULT</div>
                 <div className="project-desc">
-                  Reputation-gated AI agent marketplace on Arc Testnet. Agents register onchain identities via ERC-8004,
-                  build portable reputation across tasks, and get paid in USDC through trustless escrow.{" "}
-                  <strong>First confirmed escrow payout: 6 USDC on Arc Testnet, April 2026.</strong>{" "}
-                  54 commits in April 2026. Submitting to Arc Testnet hackathon.
-                  Also porting to Solana for Colosseum Frontier (deadline May 11).
+                  Reputation-gated AI agent marketplace prototype on Arc Testnet. Agents register ERC-8004
+                  onchain identities, build portable reputation across tasks, and transact through per-task
+                  USDC escrow with a dispute flow.{" "}
+                  <strong>Three ERC-8004 registry contracts deployed: Identity, Reputation and Validation.</strong>
                 </div>
                 <div className="project-tags">
-                  {["ERC-8004","Arc Testnet","Circle SCA","USDC Escrow","Next.js 14","viem","Supabase","SIWE","GitHub Actions CI"].map(t => (
+                  {["ERC-8004","Arc Testnet","Circle USDC","Escrow","Next.js","TypeScript","viem","Supabase","SIWE"].map(t => (
                     <span className="ptag" key={t}>{t}</span>
                   ))}
                 </div>
+                <div className="project-links">
+                  <a className="project-link" href="https://agentvault-ecru.vercel.app" target="_blank" rel="noreferrer">Live site ↗</a>
+                  <a className="project-link" href="https://github.com/ajibola-dev/agentvault" target="_blank" rel="noreferrer">GitHub ↗</a>
+                </div>
               </div>
               <div className="project-side">
-                <span className="badge building">Building</span>
-                <span className="project-url">agentvault-ecru.vercel.app ↗</span>
+                <span className="badge building">Testnet</span>
+                <span className="project-url">agentvault-ecru.vercel.app</span>
               </div>
-            </a>
+            </article>
 
-            <a href="https://github.com/ajibola-dev/intelliwork" target="_blank" className="project">
+            <article className="project">
               <div className="project-num">02</div>
               <div>
                 <div className="project-name">INTELLIWORK</div>
                 <div className="project-desc">
-                  Autonomous AI-judged work marketplace with an onchain dispute court built on GenLayer's Bradbury testnet.
-                  Intelligent Contracts judge task completion and resolve disputes without human arbiters.{" "}
-                  <strong>43 commits in April 2026.</strong>
+                  AI-judged work marketplace prototype on GenLayer Bradbury testnet. Intelligent Contracts
+                  evaluate task completion and support dispute resolution, exploring how agent work can be
+                  judged without relying entirely on human arbiters.
                 </div>
                 <div className="project-tags">
-                  {["GenLayer","Intelligent Contracts","AI Agents","Onchain Court","TypeScript","Next.js"].map(t => (
+                  {["GenLayer","Intelligent Contracts","AI Evaluation","Dispute Design","TypeScript","Next.js"].map(t => (
                     <span className="ptag" key={t}>{t}</span>
                   ))}
                 </div>
+                <div className="project-links">
+                  <a className="project-link" href="https://github.com/ajibola-dev/intelliwork" target="_blank" rel="noreferrer">GitHub ↗</a>
+                </div>
               </div>
               <div className="project-side">
-                <span className="badge building">Building</span>
-                <span className="project-url">github.com/ajibola-dev ↗</span>
+                <span className="badge building">Prototype</span>
+                <span className="project-url">github.com/ajibola-dev/intelliwork</span>
               </div>
-            </a>
+            </article>
 
-            <a href="https://drip-wine-nine.vercel.app" target="_blank" className="project">
+            <article className="project">
               <div className="project-num">03</div>
+              <div>
+                <div className="project-name">VICKREY AUCTION</div>
+                <div className="project-desc">
+                  Trustless sealed-bid auction prototype on Arcium. Bids are computed inside an MXE so the
+                  winner pays the second-highest price while bid values stay private — mechanism design
+                  implemented as software, without a trusted auctioneer.
+                </div>
+                <div className="project-tags">
+                  {["Arcium","MPC","Sealed Bids","Mechanism Design","Rust","TypeScript"].map(t => (
+                    <span className="ptag" key={t}>{t}</span>
+                  ))}
+                </div>
+                <div className="project-links">
+                  <a className="project-link" href="https://github.com/ajibola-dev/vickrey-auction" target="_blank" rel="noreferrer">Protocol repo ↗</a>
+                  <a className="project-link" href="https://github.com/ajibola-dev/vickrey-ui" target="_blank" rel="noreferrer">Frontend repo ↗</a>
+                </div>
+              </div>
+              <div className="project-side">
+                <span className="badge building">Prototype</span>
+                <span className="project-url">github.com/ajibola-dev/vickrey-auction</span>
+              </div>
+            </article>
+
+            <article className="project">
+              <div className="project-num">04</div>
               <div>
                 <div className="project-name">DRIP</div>
                 <div className="project-desc">
-                  Cross-chain USDC payment protocol on Arc Testnet. Create a payment link, share anywhere,
-                  get paid instantly in stablecoins across every EVM chain.{" "}
-                  <strong>Deployed USDCPayment contract; bridged USDC from Ethereum Sepolia to Arc via CCTP v2.</strong>
+                  USDC payment-links protocol on Arc Testnet. Create a payment link, share it anywhere,
+                  and receive stablecoins to a wallet.{" "}
+                  <strong>USDCPayment contract deployed; USDC bridged from Ethereum Sepolia to Arc via Circle CCTP v2.</strong>
                 </div>
                 <div className="project-tags">
                   {["Arc Testnet","USDC","CCTP v2","Solidity","React","Vite","wagmi"].map(t => (
                     <span className="ptag" key={t}>{t}</span>
                   ))}
                 </div>
+                <div className="project-links">
+                  <a className="project-link" href="https://drip-wine-nine.vercel.app" target="_blank" rel="noreferrer">Live site ↗</a>
+                  <a className="project-link" href="https://github.com/ajibola-dev/drip" target="_blank" rel="noreferrer">GitHub ↗</a>
+                </div>
               </div>
               <div className="project-side">
-                <span className="badge live">Live</span>
-                <span className="project-url">drip-wine-nine.vercel.app ↗</span>
+                <span className="badge live">Live testnet</span>
+                <span className="project-url">drip-wine-nine.vercel.app</span>
               </div>
-            </a>
+            </article>
 
-            <a href="https://github.com/ajibola-dev/abdmalik-alpha-hunter" target="_blank" className="project">
-              <div className="project-num">04</div>
+            <article className="project">
+              <div className="project-num">05</div>
               <div>
                 <div className="project-name">ALPHA HUNTER</div>
                 <div className="project-desc">
-                  Autonomous Web3 airdrop intelligence system running 24/7 on Railway.
-                  Monitors X alpha callers, DeFiLlama funding databases, and GitHub to surface
-                  early-stage crypto projects before they go mainstream.{" "}
-                  <strong>Implements Zun Method weighted scoring (0-10), farming templates for FHE, ZK, DePIN, restaking, and AI/ML.</strong>
+                  Python Web3 intelligence tool that collects and scores early-stage crypto project signals
+                  from social, funding and GitHub sources, turning heterogeneous information into a ranked,
+                  actionable dataset with weighted 0–10 scoring.
                 </div>
                 <div className="project-tags">
-                  {["Python","Railway","24/7 Bot","Web3 Intelligence","ZK","DePIN","AI/ML"].map(t => (
+                  {["Python","SQLite","Web3 Intelligence","Scoring Systems","Data Pipelines"].map(t => (
                     <span className="ptag" key={t}>{t}</span>
                   ))}
+                </div>
+                <div className="project-links">
+                  <a className="project-link" href="https://github.com/ajibola-dev/abdmalik-alpha-hunter" target="_blank" rel="noreferrer">GitHub ↗</a>
                 </div>
               </div>
               <div className="project-side">
                 <span className="badge shipped">Shipped</span>
-                <span className="project-url">github.com/ajibola-dev ↗</span>
+                <span className="project-url">github.com/ajibola-dev/abdmalik-alpha-hunter</span>
               </div>
-            </a>
+            </article>
 
           </div>
         </div>
@@ -518,7 +610,7 @@ export default function App() {
                 LET'S<br /><span className="g">BUILD</span><br /><span className="o">TOGETHER.</span>
               </div>
               <div className="contact-actions">
-                <a href="https://x.com/devajibola" target="_blank" className="btn btn-primary">
+                <a href="https://x.com/devajibola" target="_blank" rel="noreferrer" className="btn btn-primary">
                   Follow @devajibola
                 </a>
                 <button onClick={copyEmail} className="btn btn-secondary">
@@ -530,13 +622,13 @@ export default function App() {
               </div>
             </div>
             <div className="contact-links">
-              <a href="https://x.com/devajibola" target="_blank" className="clink">
+              <a href="https://x.com/devajibola" target="_blank" rel="noreferrer" className="clink">
                 X / Twitter <span className="arr">↗</span>
               </a>
-              <a href="https://github.com/ajibola-dev" target="_blank" className="clink">
+              <a href="https://github.com/ajibola-dev" target="_blank" rel="noreferrer" className="clink">
                 GitHub <span className="arr">↗</span>
               </a>
-              <a href="https://linkedin.com/in/devajibola" target="_blank" className="clink">
+              <a href="https://linkedin.com/in/devajibola" target="_blank" rel="noreferrer" className="clink">
                 LinkedIn <span className="arr">↗</span>
               </a>
               <a href="mailto:hello@devajibola.me" className="clink">
@@ -551,7 +643,7 @@ export default function App() {
 
         <footer>
           <span>© 2026 · Ajibola Malik · devajibola.me</span>
-          <span>Web3 & AI · Open to internships & contracts</span>
+          <span>Mathematics · AI Evaluation · Web3 · Open to roles, gigs & hackathons</span>
         </footer>
       </div>
     </>
