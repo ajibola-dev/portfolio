@@ -190,7 +190,7 @@ export default function App() {
   };
 
   return (
-    <div className="site">
+    <div className="site variant-lagos">
       <a className="skip-link" href="#main">Skip to content</a>
 
       <header className="header">
@@ -217,19 +217,19 @@ export default function App() {
         {/* HERO */}
         <section className="hero shell" id="top" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow"><span className="pulse" aria-hidden="true" /> LAGOS, NIGERIA · {lagosTime} WAT · OPEN TO ROLES, GIGS &amp; HACKATHONS</p>
+            <p className="eyebrow"><span className="pulse" aria-hidden="true" /> LAGOS, NIGERIA · {lagosTime} WAT · NO WAHALA — PROOF DEY</p>
             <p className="hero-kicker">AJIBOLA MALIK OLALEKE <span>@DEVAJIBOLA</span></p>
             <h1 id="hero-title">
               <span className="outline">MATHS.</span>
               <span className="acid">AGENTS.</span>
               <span className="gold-word">PROOF.</span>
             </h1>
-            <p className="hero-manifesto">Mathematics you can audit. AI systems you can trust. <em>No vibes without receipts.</em></p>
+            <p className="hero-manifesto">Lagos energy. Global standard. <em>Na proof we dey run.</em></p>
             <p className="lede">
-              I&apos;m <strong>Olaleke</strong> — 2026 B.Tech Pure &amp; Applied Mathematics graduate
-              (LAUTECH), paid Mercor AI training contributor, and builder of agent identity,
-              reputation, escrow and USDC payment systems. Hacker energy, mathematician discipline:
-              every claim here links to proof.
+              I&apos;m <strong>Olaleke</strong> — LAUTECH mathematics graduate building from Lagos
+              for the world: paid Mercor AI training contributor, and builder of agent identity,
+              reputation, escrow and USDC payment systems. The journey is personal, the standard
+              is not negotiable — every claim here links to proof.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#services">Start a sprint →</a>
@@ -245,23 +245,23 @@ export default function App() {
           </div>
 
           <aside className="operator-card" aria-label="Operator profile and proof receipt">
-            <div className="operator-top"><span>OPERATOR_001</span><span className="live-dot">● ONLINE</span></div>
+            <div className="operator-top"><span>OLALEKE · LAGOS OPERATOR</span><span className="live-dot">● ONLINE</span></div>
             <div className="avatar-stage">
               <span className="math-float mf1" aria-hidden="true">∑</span>
               <span className="math-float mf2" aria-hidden="true">λ</span>
               <span className="math-float mf3" aria-hidden="true">∫</span>
               <img className="avatar" src="/pfp.jpg" alt="Pixel-art avatar of Ajibola Malik Olaleke" width="400" height="400" />
-              <span className="avatar-stamp">PROOF &gt; CLAIMS</span>
+              <span className="avatar-stamp">LAGOS → WORLD</span>
               <span className="avatar-tag">@devajibola</span>
             </div>
             <div className="terminal" aria-label="Proof receipt">
               <div className="terminal-bar"><span /><span /><span /><b>proof-receipt.sh</b></div>
               <pre>{`$ whoami
-> mathematician + AI evaluator + Web3 builder
+> Olaleke — mathematician, evaluator, builder
+$ origin
+> Lagos, Nigeria · LAUTECH ’26
 $ verify --claims
-> degree ✓  mercor ✓  demos ✓  source ✓
-$ status
-> available_for = ["roles","gigs","hackathons"]`}</pre>
+> degree ✓  mercor ✓  demos ✓  source ✓`}</pre>
             </div>
             <div className="operator-links">
               <a href="https://github.com/ajibola-dev" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
@@ -277,7 +277,7 @@ $ status
         <section className="section shell" aria-labelledby="expertise-title">
           <div className="section-head">
             <p className="eyebrow">[01] // OPERATING SYSTEM</p>
-            <h2 id="expertise-title">EVALUATE. BUILD. MODEL. <span>REPEAT.</span></h2>
+            <h2 id="expertise-title">FROM LAGOS. <span>FOR HARD PROBLEMS.</span></h2>
           </div>
           <div className="expertise-grid">
             <article className="expertise-card">
@@ -315,7 +315,7 @@ $ status
           <div className="shell">
             <div className="section-head section-head-light">
               <p className="eyebrow eyebrow-light">[02] // DEPLOYED / BUILT / TESTED</p>
-              <h2 id="work-title">SELECTED WORK. <span>NO INFLATED CLAIMS.</span></h2>
+              <h2 id="work-title">WORK WEY GET <span>RECEIPTS.</span></h2>
               <p className="section-sub">
                 Testnet means testnet. Prototype means prototype. If a claim can&apos;t be checked
                 from the live site or source, it isn&apos;t on this page.
@@ -356,7 +356,7 @@ $ status
         <section className="section shell" id="services" aria-labelledby="services-title">
           <div className="section-head">
             <p className="eyebrow">[03] // FIXED-SCOPE OFFERS</p>
-            <h2 id="services-title">PICK A SPRINT. <span>SHIP THE THING.</span></h2>
+            <h2 id="services-title">PICK A SPRINT. <span>MAKE WE SHIP AM.</span></h2>
             <p className="section-sub">
               Clear price, clear deliverables, deposit-secured start. If your problem doesn&apos;t
               fit a sprint, email me — I&apos;ll tell you honestly whether I&apos;m the right person.
@@ -421,7 +421,7 @@ $ status
           <div className="shell contact-inner">
             <div>
               <p className="eyebrow eyebrow-light">[05] // OPEN CHANNEL</p>
-              <h2 id="contact-title">GOT A HARD PROBLEM? <span>LET&apos;S RUN IT.</span></h2>
+              <h2 id="contact-title">GOT A HARD PROBLEM? <span>MAKE WE RUN AM.</span></h2>
               <p>
                 Tell me what you&apos;re building, what proof you need, and your deadline.
                 I reply from Lagos (WAT) and work remotely.
