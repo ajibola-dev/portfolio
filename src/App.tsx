@@ -431,7 +431,7 @@ export default function App() {
           {[
             ["2026", "LAUTECH graduate", true],
             ["5", "Selected works", false],
-            ["3", "ERC-8004 registries", true],
+            ["2", "ERC-8004 registries integrated", true],
             ["AI", "Evaluation", false],
             ["WAT", "Lagos · Remote", true],
           ].map(([n, l, g]) => (
@@ -482,12 +482,12 @@ export default function App() {
                 <div className="project-name">AGENTVAULT</div>
                 <div className="project-desc">
                   Reputation-gated AI agent marketplace prototype on Arc Testnet. Agents register ERC-8004
-                  onchain identities, build portable reputation across tasks, and transact through per-task
-                  USDC escrow with a dispute flow.{" "}
-                  <strong>Three ERC-8004 registry contracts deployed: Identity, Reputation and Validation.</strong>
+                  onchain identities and claim tasks against reputation gates, with per-task USDC escrow
+                  wallets via Circle Developer-Controlled Wallets and a raise–respond–resolve dispute flow.{" "}
+                  <strong>Integrates with the canonical Arc Testnet ERC-8004 Identity and Reputation registries (Validation registry referenced).</strong>
                 </div>
                 <div className="project-tags">
-                  {["ERC-8004","Arc Testnet","Circle USDC","Escrow","Next.js","TypeScript","viem","Supabase","SIWE"].map(t => (
+                  {["ERC-8004","Arc Testnet","Circle USDC","Escrow","Next.js","TypeScript","viem","Supabase","Wallet Auth"].map(t => (
                     <span className="ptag" key={t}>{t}</span>
                   ))}
                 </div>
@@ -581,12 +581,13 @@ export default function App() {
               <div>
                 <div className="project-name">ALPHA HUNTER</div>
                 <div className="project-desc">
-                  Python Web3 intelligence tool that collects and scores early-stage crypto project signals
-                  from social, funding and GitHub sources, turning heterogeneous information into a ranked,
-                  actionable dataset with weighted 0–10 scoring.
+                  Python Web3 intelligence bot that monitors curated X accounts (via RapidAPI) and GitHub
+                  testnet activity across ZK/L2, PerpDEX, Solana DeFi and Cosmos/DA, classifies early-stage
+                  projects against historical airdrop patterns (GRIND NOW / WATCH CLOSELY / MONITOR),
+                  stores results in SQLite, and sends Telegram farming briefs.
                 </div>
                 <div className="project-tags">
-                  {["Python","SQLite","Web3 Intelligence","Scoring Systems","Data Pipelines"].map(t => (
+                  {["Python","SQLite","Telegram Bot","Web3 Intelligence","Data Pipelines"].map(t => (
                     <span className="ptag" key={t}>{t}</span>
                   ))}
                 </div>
@@ -595,7 +596,7 @@ export default function App() {
                 </div>
               </div>
               <div className="project-side">
-                <span className="badge shipped">Shipped</span>
+                <span className="badge shipped">Built</span>
                 <span className="project-url">github.com/ajibola-dev/abdmalik-alpha-hunter</span>
               </div>
             </article>
