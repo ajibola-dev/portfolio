@@ -3,30 +3,32 @@ import { useState, useEffect } from "react";
 export default function App() {
   const [copied, setCopied] = useState(false);
   const [time, setTime] = useState("");
-  const [tick, setTick] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(() => {
-      const now = new Date();
-      setTime(now.toLocaleTimeString("en-US", {
-        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
-      }));
-      setTick(t => t + 1);
-    }, 1000);
+    const update = () => setTime(new Date().toLocaleTimeString("en-GB", {
+      timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+    }));
+    update();
+    const id = setInterval(update, 1000);
     return () => clearInterval(id);
   }, []);
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText("hello@devajibola.me");
+  const copyEmail = async () => {
+    try { await navigator.clipboard.writeText("hello@devajibola.me"); }
+    catch { window.location.href = "mailto:hello@devajibola.me"; return; }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const sprints = [
+    { price: "$250", name: "PROOF-CHAIN RESCUE", time: "48 hours", deposit: "50% deposit", copy: "README, deployment check, claims audit and a demo script that matches what your product actually does.", cta: "Start $250 sprint" },
+    { price: "$500", name: "USDC CHECKOUT SPRINT", time: "3–5 days", deposit: "50% deposit", copy: "A focused USDC payment-link or checkout flow, wired end to end with clear states and honest testnet/mainnet labelling.", cta: "Start $500 sprint" },
+    { price: "$1,000", name: "AGENT LAUNCH / AI-EVAL SPRINT", time: "7 days", deposit: "40% deposit", copy: "Ship or evaluate one AI-agent workflow: scoped build, evaluation checks, failure notes and a launch-ready proof chain.", cta: "Start $1,000 sprint" },
+  ];
+
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap');
-
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
@@ -35,8 +37,8 @@ export default function App() {
           --green: #7cfc5e;
           --gray: #1c1c1c;
           --border: #222222;
-          --mid: #505050;
-          --dim: #2a2a2a;
+          --mid: #9a9a94;
+          --dim: #555550;
         }
 
         html { cursor: crosshair; scroll-behavior: smooth; }
@@ -363,6 +365,36 @@ export default function App() {
           letter-spacing: 0.12em; text-transform: uppercase;
         }
 
+        .skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 10000; background: var(--green); color: var(--black); padding: .7rem 1rem; font-size: .7rem; }
+        .skip-link:focus { top: 1rem; }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+        .nav-link, .project-link { display: inline-flex; align-items: center; min-height: 44px; }
+        .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+        .clink { min-height: 44px; }
+        .sprint-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); }
+        .sprint-card { padding: 1.5rem 1.5rem 1.5rem 0; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: .8rem; }
+        .sprint-card + .sprint-card { padding-left: 1.5rem; }
+        .sprint-card:last-child { border-right: none; }
+        .sprint-price { font-family: 'Bebas Neue', sans-serif; font-size: 3.4rem; line-height: .9; color: var(--green); }
+        .sprint-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; line-height: 1; letter-spacing: .03em; }
+        .sprint-meta { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .sprint-meta span { border: 1px solid rgba(124,252,94,.35); color: var(--green); padding: .28rem .5rem; font-size: .55rem; letter-spacing: .1em; text-transform: uppercase; }
+        .sprint-copy { color: var(--mid); font-size: .72rem; line-height: 1.85; flex: 1; }
+        .sprint-note { color: var(--mid); font-size: .62rem; line-height: 1.8; padding: 1rem 0 1.5rem; }
+        .sprint-note strong { color: var(--white); font-weight: 400; }
+        @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior: auto; }
+          .ticker-track, .dot { animation: none; }
+          *, *::before, *::after { transition-duration: .01ms !important; }
+        }
+        @media (max-width: 900px) {
+          .sprint-grid { grid-template-columns: 1fr; }
+          .sprint-card, .sprint-card + .sprint-card { padding: 1.35rem 0; border-right: none; border-bottom: 1px solid var(--border); }
+          .sprint-card:last-child { border-bottom: none; }
+          .focus-grid { grid-template-columns: 1fr; }
+          .focus-item, .focus-item + .focus-item { padding: 1.25rem 0; border-right: none; border-bottom: 1px solid var(--border); }
+          .focus-item:last-child { border-bottom: none; }
+        }
         @media (max-width: 640px) {
           .hero { grid-template-columns: 1fr; }
           .hero-right { flex-direction: row; align-items: center; }
@@ -376,10 +408,33 @@ export default function App() {
           .focus-item, .focus-item + .focus-item { padding: 1.25rem 0; border-right: none; border-bottom: 1px solid var(--border); }
           .focus-item:last-child { border-bottom: none; }
           .hero-name { font-size: clamp(3.5rem, 17vw, 5.5rem); }
+          .wrap { padding: 0 1rem; }
+          nav { align-items: flex-start; }
+          .nav-right { gap: .35rem .9rem; }
+          .hero { gap: 1.5rem; padding: 2.5rem 0 2rem; }
+          .hero-right { flex-wrap: wrap; }
+          .section-head { flex-wrap: wrap; gap: .4rem 1rem; }
+          .section-title { font-size: 2.35rem; }
+          .project { gap: .85rem; }
+          .project-name { font-size: 1.65rem; overflow-wrap: anywhere; }
+          .contact-actions .btn { flex: 1 1 100%; }
+          footer { flex-wrap: wrap; gap: .6rem 1rem; line-height: 1.7; }
+          .stat-num { font-size: 1.9rem; }
+          .stat-label { padding: 0 .35rem; line-height: 1.5; }
+        }
+        @media (max-width: 420px) {
+          .stats { grid-template-columns: repeat(2, 1fr); }
+          .stat { border-top: 1px solid var(--border); }
+          .stat:nth-child(-n+2) { border-top: none; }
+          .stat:nth-child(even) { border-right: none; }
+          .stat:nth-child(5) { grid-column: 1 / -1; }
+          .pfp { width: 104px; height: 104px; }
+          .open-to-work, .status-pill { font-size: .5rem; }
         }
       `}</style>
 
-      <div className="ticker">
+      <a className="skip-link" href="#sprints">Skip to sprints</a>
+      <div className="ticker" aria-hidden="true">
         <span className="ticker-track">
           {Array(4).fill(
             "AJIBOLA MALIK · @DEVAJIBOLA · MATHEMATICAL REASONING · AI EVALUATION · WEB3 SYSTEMS · MERCOR CONTRIBUTOR · ERC-8004 · ARC TESTNET · CIRCLE USDC · AGENTVAULT · INTELLIWORK · VICKREY AUCTION · DRIP · ALPHA HUNTER · B.TECH MATHEMATICS · LAUTECH 2026 · OPEN TO ROLES, GIGS & HACKATHONS · "
@@ -391,7 +446,8 @@ export default function App() {
         <nav>
           <div className="logo">DEVAJIBOLA.ME</div>
           <div className="nav-right">
-            <span>SYS <span className="clock">{time || "--:--:--"}</span></span>
+            <span>LAGOS <span className="clock">{time || "--:--:--"}</span></span>
+            <a href="#sprints" className="nav-link">Sprints</a>
             <a href="https://github.com/ajibola-dev" target="_blank" rel="noreferrer" className="nav-link">GitHub</a>
             <a href="https://linkedin.com/in/devajibola" target="_blank" rel="noreferrer" className="nav-link">LinkedIn</a>
             <a href="https://x.com/devajibola" target="_blank" rel="noreferrer" className="nav-link">X</a>
@@ -401,10 +457,10 @@ export default function App() {
 
         <div className="hero">
           <div>
-            <div className="hero-name">
+            <h1 className="hero-name">
               <span className="green">AJI</span><span className="outline">BO</span>LA<br />
               <span className="outline-g">MA</span><span className="solid">LIK</span>
-            </div>
+            </h1>
             <div className="hero-meta">
               <div className="hero-role">Mathematical Reasoning · AI Evaluation · Software & Web3 Systems</div>
               <div className="hero-sub">
@@ -416,13 +472,13 @@ export default function App() {
           </div>
           <div className="hero-right">
             <div className="pfp-wrap">
-              <img src="/pfp.jpg" alt="Ajibola Malik Olaleke" className="pfp" />
+              <img src="/pfp.jpg" alt="Ajibola Malik Olaleke" className="pfp" width="130" height="130" decoding="async" fetchPriority="high" />
               <div className="pfp-tag">@devajibola</div>
             </div>
             <div className="open-to-work">Open to roles, gigs & hackathons</div>
             <div className="status-pill">
               <div className="dot" />
-              {tick % 2 === 0 ? "Actively building" : "Remote · Lagos / WAT"}
+              Actively building · Remote / WAT
             </div>
           </div>
         </div>
@@ -471,7 +527,7 @@ export default function App() {
 
         <div className="section">
           <div className="section-head">
-            <div className="section-title">PROJECTS</div>
+            <h2 className="section-title">PROJECTS</h2>
             <div className="section-meta">05 selected works · live + source</div>
           </div>
           <div className="projects">
@@ -604,6 +660,25 @@ export default function App() {
           </div>
         </div>
 
+        <section className="section" id="sprints" aria-labelledby="sprints-title">
+          <div className="section-head">
+            <h2 className="section-title" id="sprints-title">SPRINTS</h2>
+            <div className="section-meta">Fixed scope · fixed price · proof first</div>
+          </div>
+          <div className="sprint-grid">
+            {sprints.map((sprint) => (
+              <article className="sprint-card" key={sprint.name}>
+                <div className="sprint-price">{sprint.price}</div>
+                <h3 className="sprint-name">{sprint.name}</h3>
+                <div className="sprint-meta"><span>{sprint.time}</span><span>{sprint.deposit}</span></div>
+                <p className="sprint-copy">{sprint.copy}</p>
+                <a className="btn btn-primary" href={`mailto:hello@devajibola.me?subject=${encodeURIComponent(sprint.cta)}&body=${encodeURIComponent(`Hi Olaleke, I want to discuss the ${sprint.price} ${sprint.name} (${sprint.time}, ${sprint.deposit}). Scope: `)}`}>{sprint.cta} ↗</a>
+              </article>
+            ))}
+          </div>
+          <p className="sprint-note"><strong>How it starts:</strong> send the scope, I confirm fit and exact deliverables, deposit secures the slot, balance on delivery. No inflated claims — testnet stays labelled testnet.</p>
+        </section>
+
         <div className="section">
           <div className="contact-grid">
             <div>
@@ -614,7 +689,7 @@ export default function App() {
                 <a href="https://x.com/devajibola" target="_blank" rel="noreferrer" className="btn btn-primary">
                   Follow @devajibola
                 </a>
-                <button onClick={copyEmail} className="btn btn-secondary">
+                <button onClick={copyEmail} className="btn btn-secondary" aria-live="polite">
                   {copied ? "Copied ✓" : "Copy email"}
                 </button>
                 <a href="/Ajibola-Malik-CV.pdf" download className="btn btn-ghost">
