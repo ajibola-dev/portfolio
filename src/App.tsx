@@ -528,7 +528,7 @@ export default function App() {
         <div className="section">
           <div className="section-head">
             <h2 className="section-title">PROJECTS</h2>
-            <div className="section-meta">05 selected works · live + source</div>
+            <div className="section-meta">06 selected works · live + source</div>
           </div>
           <div className="projects">
 
@@ -654,6 +654,34 @@ export default function App() {
               <div className="project-side">
                 <span className="badge shipped">Built</span>
                 <span className="project-url">github.com/ajibola-dev/abdmalik-alpha-hunter</span>
+              </div>
+            </article>
+
+            <article className="project">
+              <div className="project-num">06</div>
+              <div>
+                <div className="project-name">FORGEESCROW</div>
+                <div className="project-desc">
+                  AI-agent task escrow on LitVM LiteForge (Chain 4441). A client locks zkLTC against a
+                  task spec, the agent submits a proof hash, and settlement happens by approval,
+                  auto-release after a review window, timeout refund, or an arbiter-resolved dispute
+                  split — with every outcome written to the agent's on-chain reputation.{" "}
+                  <strong>Unaudited testnet MVP: source-verified contract, 15/15 tests, two demo tasks settled (one released, one disputed and resolved 70/30). Applied to the LitVM Builders Program.</strong>
+                </div>
+                <div className="project-tags">
+                  {["LitVM LiteForge","zkLTC","AI Agents","Escrow","Solidity","Hardhat","Reputation"].map(t => (
+                    <span className="ptag" key={t}>{t}</span>
+                  ))}
+                </div>
+                <div className="project-links">
+                  <a className="project-link" href="https://forgeescrow-litvm.vercel.app" target="_blank" rel="noreferrer">Live demo ↗</a>
+                  <a className="project-link" href="https://github.com/ajibola-dev/litforge-agent-escrow" target="_blank" rel="noreferrer">GitHub ↗</a>
+                  <a className="project-link" href="https://explorer.testnet.liteforge.zeeve.net/address/0x6cF4D698d1d1b4282CE04f70d689354fCCd98089" target="_blank" rel="noreferrer">Contract ↗</a>
+                </div>
+              </div>
+              <div className="project-side">
+                <span className="badge building">Testnet</span>
+                <span className="project-url">forgeescrow-litvm.vercel.app</span>
               </div>
             </article>
 
